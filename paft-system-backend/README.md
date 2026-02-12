@@ -1,142 +1,221 @@
-# PAFT Plastic Pallets System - Backend API
+# PAFT Backend System 🚀
 
-RESTful API service built with NestJS for the PAFT plastic pallets management system.
+Backend API system for PAFT Plastic Pallets - A leading manufacturer of premium plastic pallets in Egypt.
 
-## 🚀 Features
+## 🏢 About PAFT
 
-- **RESTful API**: Complete CRUD operations for all entities
-- **Authentication**: JWT-based authentication with Passport.js
-- **Authorization**: Role-based access control (User, Admin, Super Admin)
-- **Database**: MySQL with TypeORM for data persistence
-- **Security**: Helmet, bcrypt, rate limiting, and input validation
-- **Logging**: Winston logger with file and console outputs
-- **Documentation**: Auto-generated API documentation
+PAFT specializes in durable, eco-friendly, and cost-effective logistics solutions for various industries including industrial logistics, pharmaceutical, food industry, and export operations.
 
-## 🛠️ Tech Stack
+**Founded**: 2010 | **Employees**: 50+ | **Certifications**: ISO 9001, ISO 14001, HACCP
+
+## 🛠️ Technology Stack
 
 - **Framework**: NestJS 11
 - **Language**: TypeScript 5
 - **Database**: MySQL with TypeORM
 - **Authentication**: Passport.js with JWT and Local strategies
-- **Security**: Helmet, bcrypt, throttling
+- **Security**: Helmet, bcrypt for password hashing, throttling
 - **Logging**: Winston with nest-winston
 - **Testing**: Jest with coverage support
+- **Code Quality**: ESLint with Prettier
 
-## 📦 Installation
+## 🚀 Quick Start
 
-1. Clone the repository
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
+### Prerequisites
+- Node.js 18+
+- MySQL 8.0+
+- npm
 
-3. Create environment file:
-   ```bash
-   cp .env.example .env
-   ```
+### Installation
 
-4. Configure environment variables in `.env`:
-   ```
-   PORT=3001
-   DB_HOST=localhost
-   DB_PORT=3306
-   DB_USERNAME=root
-   DB_PASSWORD=your_password
-   DB_DATABASE=paft_cms
-   JWT_SECRET=your_jwt_secret
-   JWT_EXPIRATION=1d
-   ```
+1. **Clone the repository**
+```bash
+git clone https://github.com/Tarqumi/Paft-System-backend.git
+cd Paft-System-backend
+```
 
-5. Set up the database:
-   ```bash
-   # Create MySQL database
-   mysql -u root -p
-   CREATE DATABASE paft_cms;
-   ```
+2. **Install dependencies**
+```bash
+npm install
+```
 
-## 🚀 Development
+3. **Environment setup**
+```bash
+cp .env.example .env
+# Configure your database settings in .env
+```
 
-Start the development server:
+4. **Database setup**
+```bash
+# Create MySQL database named 'paft_cms'
+# The application will auto-create tables with TypeORM
+```
+
+5. **Seed initial data**
+```bash
+npm run create:data
+```
+
+6. **Start development server**
 ```bash
 npm run start:dev
 ```
 
 The API will be available at `http://localhost:3001/api`
 
-## 🏗️ Build & Production
+## 📊 Database Structure
 
+### Tables
+- **users**: User accounts with role-based access
+- **products**: Product catalog with 6 categories
+- **orders**: Order management system
+- **order_items**: Order line items
+- **pages**: CMS pages content
+- **site_content**: Dynamic site content
+
+### Default Data
+- 2 Users (1 Admin, 1 Regular user)
+- 6 Products across all categories
+- 3 CMS Pages
+- 3 Site content items
+
+## 🔐 Authentication & Authorization
+
+### Roles
+- **User**: Basic access to products and orders
+- **Admin**: Product and content management
+- **Super Admin**: Full system access including user management
+
+### Default Credentials
+- **Super Admin**: `Abdelrahman@gmail.com` / `admin123`
+- **Regular User**: `mohamed@example.com` / `user123`
+
+## 🔧 Available Scripts
+
+### Development
 ```bash
-# Build
-npm run build
-
-# Start production server
-npm run start:prod
+npm run start:dev    # Start development server with watch mode
+npm run start:debug  # Start with debug mode
+npm run build        # Build TypeScript to JavaScript
+npm run start:prod   # Start production server
 ```
 
-## 🧪 Testing
-
+### Database Operations
 ```bash
-# Unit tests
-npm run test
-
-# Test coverage
-npm run test:cov
-
-# End-to-end tests
-npm run test:e2e
+npm run create:data     # Create initial seed data
+npm run show:data       # Display all database data
+npm run show:tables     # Show all database tables
+npm run describe:tables # Describe table structures
 ```
+
+### Testing
+```bash
+npm run test         # Run unit tests
+npm run test:watch   # Run tests in watch mode
+npm run test:cov     # Run tests with coverage
+npm run test:e2e     # Run end-to-end tests
+```
+
+### Code Quality
+```bash
+npm run lint         # Run ESLint with auto-fix
+npm run format       # Format code with Prettier
+```
+
+## 📡 API Endpoints
+
+### Authentication
+- `POST /api/auth/login` - User login
+- `POST /api/auth/register` - User registration
+
+### Products
+- `GET /api/products` - Get all products
+- `GET /api/products/:id` - Get product by ID
+- `POST /api/products` - Create product (Admin)
+- `PUT /api/products/:id` - Update product (Admin)
+- `DELETE /api/products/:id` - Delete product (Admin)
+
+### Orders
+- `GET /api/orders` - Get user orders
+- `POST /api/orders` - Create new order
+- `GET /api/orders/:id` - Get order details
+- `PUT /api/orders/:id/status` - Update order status (Admin)
+
+### Admin
+- `GET /api/admin/users` - Get all users (Admin)
+- `GET /api/admin/dashboard` - Dashboard statistics (Admin)
+
+### Pages & Content
+- `GET /api/pages` - Get all pages
+- `GET /api/site-content` - Get site content
+- `POST /api/pages` - Create page (Admin)
+- `PUT /api/site-content/:id` - Update content (Admin)
+
+## 🔒 Security Features
+
+- JWT-based authentication
+- Password hashing with bcrypt
+- Role-based authorization guards
+- Rate limiting and throttling
+- Input validation with class-validator
+- Helmet for security headers
+- CORS configuration
+
+## 📝 Environment Variables
+
+```env
+PORT=3001
+DB_HOST=localhost
+DB_PORT=3306
+DB_USERNAME=root
+DB_PASSWORD=your_mysql_password
+DB_DATABASE=paft_cms
+JWT_SECRET=your_super_secret_jwt_key
+JWT_EXPIRATION=1d
+```
+
+## 🚀 Deployment
+
+The application is ready for deployment on:
+- Railway
+- Heroku
+- DigitalOcean
+- AWS EC2
+- Any Node.js hosting platform
+
+### Production Checklist
+- [ ] Update JWT_SECRET in production
+- [ ] Configure production database
+- [ ] Set up SSL/TLS
+- [ ] Configure CORS for production domain
+- [ ] Set up monitoring and logging
+- [ ] Configure backup strategy
 
 ## 📁 Project Structure
 
 ```
 src/
-├── auth/               # Authentication module
-├── users/              # User management
-├── products/           # Product catalog
-├── orders/             # Order processing
-├── pages/              # CMS pages
-├── site-content/       # Site content management
-├── admin/              # Admin operations
-├── common/             # Shared utilities
-└── seeds/              # Database seeding scripts
+├── main.ts                 # Application entry point
+├── app.module.ts           # Root module
+├── auth/                   # Authentication module
+├── users/                  # User management
+├── products/               # Product management
+├── orders/                 # Order processing
+├── pages/                  # CMS pages
+├── site-content/           # Site content management
+├── admin/                  # Admin functionality
+├── common/                 # Shared utilities
+└── seeds/                  # Database seeding scripts
 ```
 
-## 🔐 API Endpoints
+## 🤝 Contributing
 
-### Authentication
-- `POST /api/auth/login` - User login
-- `POST /api/auth/register` - User registration
-- `GET /api/auth/profile` - Get user profile
-
-### Admin (Protected)
-- `GET /api/admin/users` - Get all users
-- `POST /api/admin/users` - Create new user
-- `PATCH /api/admin/users/:id/role` - Update user role
-- `DELETE /api/admin/users/:id` - Delete user
-
-### Products
-- `GET /api/products` - Get all products
-- `GET /api/products/:id` - Get product by ID
-- `POST /api/products` - Create product (Admin only)
-- `PATCH /api/products/:id` - Update product (Admin only)
-- `DELETE /api/products/:id` - Delete product (Admin only)
-
-## 👤 Default Admin Account
-
-After running the setup scripts:
-- **Email**: `Abdelrahman@gmail.com`
-- **Password**: `admin123`
-- **Role**: `super_admin`
-
-## 🔒 Security Features
-
-- JWT token authentication
-- Password hashing with bcrypt
-- Rate limiting (30 requests per minute)
-- Input validation and sanitization
-- Role-based access control
-- Protected admin endpoints
+This is a private project for PAFT. For any questions or support, please contact the development team.
 
 ## 📄 License
 
 This project is proprietary software owned by PAFT.
+
+---
+
+**PAFT Backend System** - Powering premium plastic pallet solutions in Egypt 🇪🇬
